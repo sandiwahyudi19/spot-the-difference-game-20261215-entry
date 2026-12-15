@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Panels — Spot the Difference</title>
+<meta name="description" content="A spot-the-difference game with six hand-drawn-in-code scenes. Find every change before the clock runs out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Panels</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" aria-live="polite">
+      <div class="hud-chip"><label>Scene</label><strong id="hud-level">–</strong></div>
+      <div class="hud-chip"><label>Found</label><strong id="hud-found">0/0</strong></div>
+      <div class="hud-chip" id="hud-time-chip"><label>Time</label><strong id="hud-time">0:00</strong></div>
+      <div class="hud-chip"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="hud-chip hearts"><label>Hearts</label><strong id="hud-hearts">♥♥♥♥♥</strong></div>
+    </div>
+    <nav id="actions">
+      <button id="btn-hint" type="button" title="Hint (H)">💡 Hint <span id="hint-count"></span></button>
+      <button id="btn-pause" type="button" title="Pause (P)">⏸</button>
+      <button id="btn-restart" type="button" title="Restart scene (R)">↻</button>
+      <button id="btn-menu" type="button" title="Menu">☰</button>
+    </nav>
+  </header>
+
+  <div id="progress-wrap" aria-hidden="true"><div id="progress-bar"></div></div>
+  <p id="scene-caption"></p>
+
+  <section id="panels">
+    <figure class="panel">
+      <figcaption>Original</figcaption>
+      <canvas id="canvas-left" width="640" height="480"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <figcaption>Changed</figcaption>
+      <canvas id="canvas-right" width="640" height="480"></canvas>
+    </figure>
+  </section>
+
+  <section id="found-tray" aria-label="Differences found">
+    <span class="tray-label">Found:</span>
+    <div id="found-chips"><span class="chip empty">nothing yet — tap a spot that changed</span></div>
+  </section>
+
+  <footer>
+    <p>Click or tap either panel where the two pictures disagree. Wrong taps cost a heart and 3 seconds.
+       Keys: <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart. Everything is drawn in code — no images, works offline.</p>
+  </footer>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card" role="dialog" aria-modal="true"></div>
+  </div>
+  <div id="toast" class="hidden" aria-live="polite"></div>
+</main>
+<script src="src/scenes.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
